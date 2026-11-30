@@ -1,4 +1,8 @@
-import GitStory from "gitstorykit";
+import GitStoryKit from "gitstorykit";
+
+// gitstorykit is CommonJS with exports.default; under ESM interop the default
+// import can be the whole module object.
+const GitStory = ((GitStoryKit as any).default ?? GitStoryKit) as typeof GitStoryKit;
 import Cookies from "js-cookie";
 import dayjs from "dayjs";
 

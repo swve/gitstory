@@ -1,0 +1,12 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Page from "../../views/calendar.tsx";
+
+export const prerender = false;
+
+const slug = (Astro.params.slug ?? "").split("/").filter(Boolean);
+---
+
+<Layout title={`${slug[1]}/${slug[2]}`} desc={`Explore ${slug[1]}/${slug[2]} git story`}>
+  <Page client:load slug={slug} />
+</Layout>

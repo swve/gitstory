@@ -1,3 +1,4 @@
+import { withApp } from "@lib/App";
 import Footer from "@components/Footer/Footer";
 import Header from "@components/Header/Header";
 import React from "react";
@@ -16,7 +17,6 @@ function Error(props) {
   );
 }
 
-export default Error;
 
 const GradientHeader = styled.div`
   height: 380px;
@@ -42,3 +42,5 @@ const GradientHeader = styled.div`
     height: 650px;
   }
 `;
+
+export default withApp(Error);

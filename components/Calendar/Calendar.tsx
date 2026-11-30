@@ -1,13 +1,13 @@
 import React, { useState, useEffect } from "react";
 import dayjs from "dayjs";
 import styled from "styled-components";
-import { useRouter } from "next/router";
+import { useRouter } from "@lib/router";
 import { useSelector, useDispatch } from "react-redux";
-import { SelectedDateInterface, updateDate } from "@redux/actions";
+import { type SelectedDateInterface, updateDate } from "@redux/actions";
 import { Tooltip } from "@mui/material";
 import { GitSt } from "@services/gitstory";
 import CircularProgress from "@mui/material/CircularProgress";
-import Link from "next/link";
+import Link from "@lib/Link";
 
 interface RootState {
   selectedDate: SelectedDateInterface;

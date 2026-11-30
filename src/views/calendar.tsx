@@ -1,11 +1,12 @@
+import { withApp } from "@lib/App";
 import Header from "@components/Header/Header";
-import { useRouter } from "next/router";
+import { useRouter } from "@lib/router";
 import { useEffect, useState } from "react";
 import styled from "styled-components";
 import YearCalendar from "@components/Calendar/YearCalendar";
 import { GitSt } from "@services/gitstory";
 import { useSelector, useDispatch } from "react-redux";
-import { SelectedDateInterface, updateDate } from "@redux/actions";
+import { type SelectedDateInterface, updateDate } from "@redux/actions";
 import CircularProgress from "@mui/material/CircularProgress";
 import Footer from "@components/Footer/Footer";
 
@@ -13,7 +14,7 @@ interface RootState {
   selectedDate: SelectedDateInterface;
 }
 
-export default function Repo() {
+function Repo() {
   const router = useRouter();
   const slug = router.query.slug || [];
 
@@ -203,3 +204,5 @@ const YearBox: any = styled.div`
     color: ${(props: any) => (props.selected ? "black" : "white")};
   }
 `;
+
+export default withApp(Repo);

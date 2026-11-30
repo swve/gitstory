@@ -1,27 +1,38 @@
+import { withApp } from "@lib/App";
 import Footer from "@components/Footer/Footer";
 import Header from "@components/Header/Header";
 import React from "react";
 import styled from "styled-components";
+import GitHubIcon from "@mui/icons-material/GitHub";
+import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
+import SensorsIcon from "@mui/icons-material/Sensors";
+import AccessTimeFilledIcon from "@mui/icons-material/AccessTimeFilled";
 
 function About() {
   return (
     <>
       <GradientHeader>
-        <Header disable_api_usage_check title={`Kit`} desc="A light git time machine JavaScript library"></Header>
+        <Header disable_api_usage_check title={`About`} desc="Back in time and explore your favorite Open source projects"></Header>
         <AboutWrapper>
-          <img src="/img/gitstorykit_transparent.png" height="60" /> <h1>A light git time machine JavaScript library</h1>
+          <img src="/img/index_logo.png" height="40" /> <h1>Go back in time and explore your favorite Open source projects !</h1>
           <AboutElements>
-            <InstallBox>
-              <p>
-                npm install <b>gitstorykit</b>
-              </p>
-            </InstallBox>
+            <Element>
+              <CalendarMonthIcon sx={{ marginRight: 1, fontSize: 75 }} />
+              <p>Use the Reactive calendar to go back in time</p>
+            </Element>
+            <Element>
+              <GitHubIcon sx={{ marginRight: 1, fontSize: 75 }} />
+              <p>Check commits by day, month and year</p>
+            </Element>
+            <Element>
+              <SensorsIcon sx={{ marginRight: 1, fontSize: 75 }} />
+              <p>Scan for commits activity of a given month by clicking on the month button in the calendar</p>
+            </Element>
+            <Element>
+              <AccessTimeFilledIcon sx={{ marginRight: 1, fontSize: 75 }} />
+              <p>Explore "snapshots" of GitHub repositories by navigating to the exact commit </p>
+            </Element>
           </AboutElements>
-          <LinkToReadme>
-            <a target={"_blank"} href="https://github.com/swve/gitstorykit/blob/master/README.md">
-              README.md
-            </a>
-          </LinkToReadme>
           <MadeBy>
             <p>
               Made with{" "}
@@ -41,16 +52,34 @@ function About() {
   );
 }
 
-const LinkToReadme = styled.div`
-  margin: auto;
-  margin-top: 50px;
-  -webkit-text-decoration: underline;
-  text-decoration: underline;
-  color: #ffffff;
-  text-underline-offset: 8px;
-  font-size: 1.2rem;
-  font-weight: bold;
+const GMDProjects = styled.div`
+  //background: linear-gradient(121.34deg, rgb(170, 7, 210) 5.09%, rgba(114, 3, 255, 0.88) 77.99%);
+  margin-top: 90px;
+  padding: 10px;
+  letter-spacing: 16px;
+  // align image and text horizontally
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: row;
+  flex-wrap: wrap;
+  width: 100%;
+  height: 100%;
+
+  color: white;
+  font-size: 12px;
+  font-family: "Inter";
+  font-weight: 800;
+  border: none;
   cursor: pointer;
+  border-radius: 8px;
+  font-size: 13px;
+  text-transform: uppercase;
+
+  img {
+    margin-top: 0px !important;
+    margin-right: 16px;
+  }
 `;
 
 const MadeBy = styled.div`
@@ -64,15 +93,19 @@ const MadeBy = styled.div`
   }
 `;
 
-const InstallBox = styled.div`
-  display: flex;
+const Element = styled.div`
+  justify-content: center;
   margin: auto;
-  background-color: #09090a5c;
-  color: white;
-  font-family: Monaco, sans-serif;
-  font-weight: 500;
-  border-radius: 12px;
-  padding: 9px 30px 9px 30px;
+  margin-bottom: 20px;
+  width: 240px;
+  p {
+    font-size: 15px;
+  }
+  svg {
+    padding: 20px;
+    background-color: #22222db8;
+    border-radius: 120px;
+  }
 `;
 
 const AboutElements = styled.div`
@@ -98,7 +131,7 @@ const AboutWrapper = styled.div`
 
   h1 {
     margin-top: 0px;
-    width: 700px;
+    width: 600px;
     margin: auto;
     padding-top: 20px;
     font-size: 45px;
@@ -135,7 +168,8 @@ const GradientHeader = styled.div`
 
   // media query for mobile
   @media (max-width: 1500px) {
-    height: 800px;
+    height: 1650px;
   }
 `;
-export default About;
+
+export default withApp(About);

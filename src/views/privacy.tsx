@@ -1,3 +1,4 @@
+import { withApp } from "@lib/App";
 import Footer from "@components/Footer/Footer";
 import Header from "@components/Header/Header";
 import React from "react";
@@ -157,4 +158,5 @@ const GradientHeader = styled.div`
     height: 1650px;
   }
 `;
-export default Privacy;
+
+export default withApp(Privacy);

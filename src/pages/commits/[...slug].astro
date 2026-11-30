@@ -1,0 +1,12 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Page from "../../views/commits.tsx";
+
+export const prerender = false;
+
+const slug = (Astro.params.slug ?? "").split("/").filter(Boolean);
+---
+
+<Layout title={`Commits for ${slug[1]}/${slug[2]}`} desc={`Commits history for ${slug[1]}/${slug[2]}`}>
+  <Page client:load slug={slug} />
+</Layout>

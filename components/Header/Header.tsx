@@ -1,8 +1,7 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import styled from "styled-components";
-import Head from "next/head";
-import { useRouter } from "next/router";
-import { useSession, signIn, signOut } from "next-auth/react";
+import { useRouter } from "@lib/router";
+import { useSession, signIn, signOut } from "@lib/auth-client";
 import Cookies from "js-cookie";
 import LogoutIcon from "@mui/icons-material/Logout";
 import { GitSt } from "@services/gitstory";
@@ -18,6 +17,12 @@ export default function Header({ withLeftPart = true, withPaddings = false, ...p
   const [openApiPopup, setOpenApiPopup] = React.useState(false);
 
   const router = useRouter();
+
+  // <head> tags are rendered by the Astro layout; keep the title in sync when
+  // the page changes it on the client (e.g. once a repo has loaded).
+  useEffect(() => {
+    if (props.title) document.title = `${props.title} | GitStory `;
+  }, [props.title]);
 
   const handleHeaderSearchTextChange = (e) => {
     let parsedValues = e.target.value.split("/");
@@ -85,42 +90,6 @@ export default function Header({ withLeftPart = true, withPaddings = false, ...p
 
   return (
     <HeaderWrapper withPaddings={withPaddings}>
-      <Head>
-        <meta charSet="utf-8" />
-
-        <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
-        <title>{props.title} | GitStory </title>
-        <meta name="HandheldFriendly" content="True" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        {/* SEO */}
-        <meta name="description" content={props.desc} />
-        <meta name="referrer" content="no-referrer-when-downgrade" />
-        <meta property="og:site_name" content="GitStory" />
-        <meta name="apple-mobile-web-app-title" content="GitStory"></meta>
-        <meta content="en" http-equiv="Content-Language"></meta>
-        <meta property="og:type" content="website" />
-        <meta property="og:title" content={props.title} />
-        <meta property="og:description" content={props.desc} />
-        <link rel="shortcut icon" href={process.env.WEBSITE_HOST + "/img/favicon.ico"} type="image/x-icon" />
-        <meta property="og:url" content="/" />
-        <meta property="og:image" content={process.env.WEBSITE_HOST + "/img/gitstory.png"} />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={props.title} />
-        <meta name="twitter:description" content={props.desc} />
-        <meta name="twitter:url" content={process.env.WEBSITE_HOST} />
-        <meta name="twitter:image" content={process.env.WEBSITE_HOST + "/img/gitstory.png"} />
-        <meta name="twitter:site" content="@graphicmade" />
-        <meta property="og:site_name" content="Gitstory"></meta>
-        <meta property="og:type" content="website"></meta>
-        <meta property="og:locale" content="en-EN"></meta>
-        <meta name="twitter:creator" content="@graphicmade"></meta>
-        <meta name="theme-color" content="#17161b"></meta>
-        {/* SEO */}
-
-        <link key="0" rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png"></link>
-        <link key="1" rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png"></link>
-        <link key="2" rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png"></link>
-      </Head>
       <LeftWrapper withLeftPart={withLeftPart}>
         <img onClick={goHome} alt="GitStory logo" src="/img/index_logo.png" width="120" height="34" />
         <SearchBoxHeader

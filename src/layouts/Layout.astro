@@ -1,0 +1,51 @@
+---
+import "../../styles/globals.css";
+
+interface Props {
+  title?: string;
+  desc?: string;
+}
+
+const { title, desc } = Astro.props;
+const host = import.meta.env.WEBSITE_HOST || "https://gitstory.app";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>{`${title} | GitStory `}</title>
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="description" content={desc} />
+    <meta name="referrer" content="no-referrer-when-downgrade" />
+    <meta property="og:site_name" content="GitStory" />
+    <meta name="apple-mobile-web-app-title" content="GitStory" />
+    <meta content="en" http-equiv="Content-Language" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={desc} />
+    <link rel="shortcut icon" href={host + "/img/favicon.ico"} type="image/x-icon" />
+    <meta property="og:url" content="/" />
+    <meta property="og:image" content={host + "/img/gitstory.png"} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={desc} />
+    <meta name="twitter:url" content={host} />
+    <meta name="twitter:image" content={host + "/img/gitstory.png"} />
+    <meta name="twitter:site" content="@graphicmade" />
+    <meta property="og:site_name" content="Gitstory" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en-EN" />
+    <meta name="twitter:creator" content="@graphicmade" />
+    <meta name="theme-color" content="#17161b" />
+    <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

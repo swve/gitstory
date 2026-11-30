@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "gitstory",
+  "main": "@astrojs/cloudflare/entrypoints/server",
+  "compatibility_date": "2026-11-25",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "./dist"
+  },
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  "vars": {
+    "WEBSITE_HOST": "https://gitstory.app"
+  }
+  // Secrets (wrangler secret put): AUTH_SECRET, GITHUB_ID, GITHUB_SECRET
+}

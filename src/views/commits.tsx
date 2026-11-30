@@ -1,6 +1,7 @@
+import { withApp } from "@lib/App";
 import Header from "@components/Header/Header";
-import { useRouter } from "next/router";
-import Link from "next/link";
+import { useRouter } from "@lib/router";
+import Link from "@lib/Link";
 import { useEffect, useState } from "react";
 import styled from "styled-components";
 import { GitSt } from "@services/gitstory";
@@ -8,7 +9,7 @@ import dayjs from "dayjs";
 import Loading from "@components/Loading/Loading";
 import CommitIcon from "@mui/icons-material/Commit";
 import { useSelector, useDispatch } from "react-redux";
-import { SelectedDateInterface, updateDate } from "@redux/actions";
+import { type SelectedDateInterface, updateDate } from "@redux/actions";
 import KeyboardBackspaceIcon from "@mui/icons-material/KeyboardBackspace";
 import AccessTimeFilledIcon from "@mui/icons-material/AccessTimeFilled";
 import Tooltip from "@mui/material/Tooltip";
@@ -21,7 +22,7 @@ interface RootState {
   selectedDate: SelectedDateInterface;
 }
 
-export default function Repo() {
+function Repo() {
   const router = useRouter();
   const slug = router.query.slug || [];
 
@@ -276,3 +277,5 @@ const CommitLeftSubInfo = styled.div`
     border-radius: 2px;
   }
 `;
+
+export default withApp(Repo);

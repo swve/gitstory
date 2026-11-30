@@ -1,8 +1,8 @@
 import SignWithGitHub from "@components/Buttons/SignWithGitHub";
 import React from "react";
 import styled from "styled-components";
-import { useSession, signIn, signOut, getSession } from "next-auth/react";
-import Link from "next/link";
+import { signIn } from "@lib/auth-client";
+import Link from "@lib/Link";
 
 function Dialog(props) {
   return (

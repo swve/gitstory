@@ -1,48 +1,19 @@
 {
+  "extends": "astro/tsconfigs/base",
+  "include": [".astro/types.d.ts", "**/*"],
+  "exclude": ["dist", "node_modules"],
   "compilerOptions": {
-    "target": "es5",
-    "lib": [
-      "dom",
-      "dom.iterable",
-      "esnext"
-    ],
-    "allowJs": true,
-    "skipLibCheck": true,
     "strict": false,
-    "forceConsistentCasingInFileNames": true,
-    "noEmit": true,
-    "esModuleInterop": true,
-    "module": "esnext",
-    "moduleResolution": "node",
-    "resolveJsonModule": true,
-    "isolatedModules": true,
-    "jsx": "preserve",
+    "jsx": "react-jsx",
+    "jsxImportSource": "react",
     "baseUrl": "./",
     "paths": {
-      "@components/*": [
-        "components/*"
-      ],
-      "@public/*": [
-        "public/*"
-      ],
-      "@images/*": [
-        "public/img/*"
-      ],
-      "@services/*": [
-        "services/*"
-      ],
-      "@redux/*": [
-        "redux/*"
-      ]
-    },
-    "incremental": true
-  },
-  "include": [
-    "next-env.d.ts",
-    "**/*.ts",
-    "**/*.tsx"
-  ],
-  "exclude": [
-    "node_modules"
-  ]
+      "@components/*": ["components/*"],
+      "@public/*": ["public/*"],
+      "@images/*": ["public/img/*"],
+      "@services/*": ["services/*"],
+      "@redux/*": ["redux/*"],
+      "@lib/*": ["src/lib/*"]
+    }
+  }
 }

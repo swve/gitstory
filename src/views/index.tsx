@@ -1,13 +1,14 @@
+import { withApp } from "@lib/App";
 import React, { useEffect, useState } from "react";
 import styled from "styled-components";
-import { useRouter } from "next/router";
+import { useRouter } from "@lib/router";
 import KeyboardReturnIcon from "@mui/icons-material/KeyboardReturn";
 import Footer from "@components/Footer/Footer";
 import Header from "@components/Header/Header";
 import { motion } from "framer-motion";
 import { getExampleRepo } from "@services/example_repos";
 
-export default function Home() {
+function Home() {
   const router = useRouter();
   const exampleRepo = getExampleRepo();
 
@@ -217,3 +218,5 @@ const SearchBox = styled.input`
     color: rgba(255, 255, 255, 0.13);
   }
 `;
+
+export default withApp(Home);
